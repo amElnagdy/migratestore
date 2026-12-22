@@ -64,13 +64,14 @@ abstract class AbstractExporter {
         header( 'Content-Disposition: attachment; filename="' . basename( $zip_path ) . '"' );
         header( 'Content-Length: ' . filesize( $zip_path ) );
         
-        if ( ! function_exists( 'WP_Filesystem' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/file.php';
-        }
-        WP_Filesystem();
-        global $wp_filesystem;
+        // PHP has just written this file to the local temp dir, so read it directly.
+        // WP_Filesystem() can pick FTP/SSH, which has no credentials here and cannot
+        // read the file.
+        require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-base.php';
+        require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-direct.php';
+        $filesystem = new \WP_Filesystem_Direct( null );
 
-        $contents = $wp_filesystem ? $wp_filesystem->get_contents( $zip_path ) : false;
+        $contents = $filesystem->get_contents( $zip_path );
         if ( false === $contents ) {
             // Clean up the temp file before bailing out.
             wp_delete_file( $zip_path );
