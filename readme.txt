@@ -3,7 +3,7 @@ Contributors: nagdy
 Tags: woocommerce, woocommerce export, export shipping zones
 Requires PHP: 7.4
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.2
 Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -65,7 +65,7 @@ Post detailed information about the issue in the [support forum](http://wordpres
 == Changelog ==
 
 = 1.2.0 =
-* Compatibility: Tested with WordPress 7.0.
+* Compatibility: Tested with WordPress 7.2.
 * Compatibility: PHP 8.2 / 8.3 compatible; minimum PHP 7.4.
 * Security: Added capability checks (manage_woocommerce) to all export and import handlers.
 * Security: Validated ZIP uploads (MIME type, size limit) and guaranteed temp-file cleanup on success and failure.

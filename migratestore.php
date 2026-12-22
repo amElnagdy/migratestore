@@ -6,7 +6,6 @@
  * Description: Migrate Store is a plugin that allows you to export WooCommerce settings and import them into another website. Saving your time and effort.
  * Version: 1.2.0
  * Requires at least: 6.0
- * Tested up to: 7.0
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * Author: Nagdy
