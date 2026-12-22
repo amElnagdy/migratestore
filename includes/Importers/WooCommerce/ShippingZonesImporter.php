@@ -162,14 +162,24 @@ class ShippingZonesImporter extends AbstractImporter {
 			? 'sanitize_textarea_field'
 			: 'sanitize_text_field';
 
+		// allowed_classes => false only stops an object from being created here. The
+		// placeholder it leaves keeps the original class name, so saving it would store
+		// the archive's object and the next get_option() would create it. Settings never
+		// hold objects, so blank them, as sanitize_text_field() does in AbstractImporter.
+		$sanitize_value = static function ( $value ) use ( $sanitize_string ) {
+			if ( is_object( $value ) ) {
+				return '';
+			}
+
+			return is_string( $value ) ? $sanitize_string( $value ) : $value;
+		};
+
 		if ( is_array( $option_value ) ) {
-			array_walk_recursive( $option_value, function ( &$value ) use ( $sanitize_string ) {
-				if ( is_string( $value ) ) {
-					$value = $sanitize_string( $value );
-				}
+			array_walk_recursive( $option_value, function ( &$value ) use ( $sanitize_value ) {
+				$value = $sanitize_value( $value );
 			} );
-		} elseif ( is_string( $option_value ) ) {
-			$option_value = $sanitize_string( $option_value );
+		} else {
+			$option_value = $sanitize_value( $option_value );
 		}
 
 		update_option( $option_name, $option_value );
